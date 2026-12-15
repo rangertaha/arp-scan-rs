@@ -2,5 +2,27 @@
 name = "arp-scan-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+authors = ["Rangertaha"]
+description = "Find hosts on the local network with ARP requests, like arp-scan"
+repository = "https://github.com/rangertaha/arp-scan-rs"
+homepage = "https://rangertaha.github.io/arp-scan-rs/"
+readme = "README.md"
+keywords = ["arp", "arp-scan", "network", "scanner", "linux"]
+categories = ["command-line-utilities", "network-programming"]
+include = ["/src", "/data", "/tests", "/scripts/update-oui.sh", "/LICENSE", "/README.md", "/CHANGELOG.md"]
 
 [dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+libc = "0.2"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
