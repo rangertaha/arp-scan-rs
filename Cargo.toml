@@ -2,5 +2,74 @@
 name = "arp-scan-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+authors = ["Rangertaha"]
+description = "Find hosts on the local network with ARP requests, like arp-scan"
+repository = "https://github.com/rangertaha/arp-scan-rs"
+homepage = "https://rangertaha.github.io/arp-scan-rs/"
+readme = "README.md"
+keywords = ["arp", "arp-scan", "network", "scanner", "linux"]
+categories = ["command-line-utilities", "network-programming"]
+include = ["/src", "/data", "/tests", "/scripts/update-oui.sh", "/LICENSE", "/README.md", "/CHANGELOG.md"]
 
 [dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+libc = "0.2"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.deb]
+maintainer = "Rangertaha"
+copyright = "2026, Rangertaha"
+license-file = ["LICENSE", "0"]
+section = "net"
+priority = "optional"
+depends = "$auto"
+recommends = "libcap2-bin"
+extended-description = """\
+arp-scan-rs sends ARP requests to hosts on the local network and shows the \
+ones that answer, with their MAC address and vendor, like arp-scan. It takes \
+arp-scan's options and output format and adds JSON output. The package grants \
+the binary CAP_NET_RAW with setcap on install."""
+maintainer-scripts = "packaging/debian/"
+conf-files = ["/etc/arp-scan-rs/mac-vendor.txt"]
+assets = [
+    ["target/release/arp-scan-rs", "usr/bin/", "755"],
+    ["data/ieee-oui.txt", "usr/share/arp-scan-rs/", "644"],
+    ["scripts/update-oui.sh", "usr/share/arp-scan-rs/", "755"],
+    ["data/mac-vendor.txt", "etc/arp-scan-rs/", "644"],
+    ["README.md", "usr/share/doc/arp-scan-rs/", "644"],
+    ["CHANGELOG.md", "usr/share/doc/arp-scan-rs/", "644"],
+    ["target/dist/arp-scan-rs.1", "usr/share/man/man1/", "644"],
+    ["target/dist/arp-scan-rs.bash", "usr/share/bash-completion/completions/arp-scan-rs", "644"],
+    ["target/dist/_arp-scan-rs", "usr/share/zsh/vendor-completions/", "644"],
+    ["target/dist/arp-scan-rs.fish", "usr/share/fish/vendor_completions.d/", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "Find hosts on the local network with ARP requests, like arp-scan"
+license = "MIT"
+url = "https://github.com/rangertaha/arp-scan-rs"
+post_install_script = "packaging/rpm/post_install.sh"
+auto-req = "no"
+assets = [
+    { source = "target/release/arp-scan-rs", dest = "/usr/bin/arp-scan-rs", mode = "755" },
+    { source = "data/ieee-oui.txt", dest = "/usr/share/arp-scan-rs/ieee-oui.txt", mode = "644" },
+    { source = "scripts/update-oui.sh", dest = "/usr/share/arp-scan-rs/update-oui.sh", mode = "755" },
+    { source = "data/mac-vendor.txt", dest = "/etc/arp-scan-rs/mac-vendor.txt", mode = "644", config = "noreplace" },
+    { source = "LICENSE", dest = "/usr/share/doc/arp-scan-rs/LICENSE", mode = "644", doc = true },
+    { source = "README.md", dest = "/usr/share/doc/arp-scan-rs/README.md", mode = "644", doc = true },
+    { source = "CHANGELOG.md", dest = "/usr/share/doc/arp-scan-rs/CHANGELOG.md", mode = "644", doc = true },
+    { source = "target/dist/arp-scan-rs.1", dest = "/usr/share/man/man1/arp-scan-rs.1", mode = "644", doc = true },
+    { source = "target/dist/arp-scan-rs.bash", dest = "/usr/share/bash-completion/completions/arp-scan-rs", mode = "644" },
+    { source = "target/dist/_arp-scan-rs", dest = "/usr/share/zsh/site-functions/_arp-scan-rs", mode = "644" },
+    { source = "target/dist/arp-scan-rs.fish", dest = "/usr/share/fish/vendor_completions.d/arp-scan-rs.fish", mode = "644" },
+]

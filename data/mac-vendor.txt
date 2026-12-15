@@ -1,0 +1,20 @@
+# mac-vendor.txt: local MAC prefix to vendor mappings for arp-scan-rs.
+#
+# Each line is a MAC prefix, a tab and a name. The prefix is 1 to 12 hex
+# digits, with or without ":", "-" or "." between them (52:54:00, 525400).
+# The longest matching prefix wins, and an entry here wins over an IEEE entry
+# of the same length. Blank lines and lines starting with "#" are ignored.
+#
+# Add your own entries here, or in /etc/arp-scan-rs/mac-vendor.txt for the
+# installed copy, or pass a file with --macfile.
+
+# Virtual machines and containers (locally administered or reserved ranges).
+52:54:00	QEMU
+0a:00:27	VirtualBox host-only adapter
+02:42	Docker bridge (locally administered)
+
+# Virtual router addresses (RFC 5798 and Cisco HSRP).
+00:00:5e:00:01	VRRP for IPv4 (last octet is the VRID)
+00:00:5e:00:02	VRRP for IPv6 (last octet is the VRID)
+00:00:0c:07:ac	HSRP (last octet is the group)
+00:00:0c:9f:f	HSRPv2 (last 12 bits are the group)
