@@ -38,7 +38,7 @@ $ arp-scan-rs -I scan0 -x -q -l -t 100 -r 1
 
 Each host gets `-r` tries (default 2). The first waits `-t` ms for a reply (default 500), and each retry waits `-b` times longer (default 1.5). Requests go out at most one per `-i` ms (`-i 500u` for microseconds), or at the rate `-B` allows (default 256000 bits per second, `-B 1M` for a megabit). `-R` scans in random order, and `--randomseed N` makes that order repeatable.
 
-`-F` takes a template with `${field}` or `${field;width}` (negative widths align left) and `\t`, `\n` escapes. The fields are `ip`, `name`, `mac`, `hdrmac`, `vendor`, `padding`, `framing`, `vlan`, `proto`, `dup` and `rtt`. `-d` looks up the name of each host that answers, and shows it in place of the address:
+`-F` takes a template with `${field}` or `${field;width}` (widths up to 65535, negative widths align left) and `\t`, `\n` escapes. The fields are `ip`, `name`, `mac`, `hdrmac`, `vendor`, `padding`, `framing`, `vlan`, `proto`, `dup` and `rtt`. `-d` looks up the name of each host that answers, and shows it in place of the address:
 
 ```
 $ arp-scan-rs -I scan0 -x -F '${ip;-15} ${mac} ${vendor}' 192.0.2.10 192.0.2.20

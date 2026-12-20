@@ -205,9 +205,15 @@ impl Template {
                     }
                     let (name, width) = match spec.split_once(';') {
                         Some((n, w)) => {
-                            let w: i32 = w.trim().parse().map_err(|_| {
-                                anyhow::anyhow!("--format: bad width in ${{{spec}}}")
-                            })?;
+                            // format! panics on a width past u16::MAX.
+                            let w: i32 = w
+                                .trim()
+                                .parse()
+                                .ok()
+                                .filter(|w: &i32| w.unsigned_abs() <= u32::from(u16::MAX))
+                                .ok_or_else(|| {
+                                    anyhow::anyhow!("--format: bad width in ${{{spec}}}")
+                                })?;
                             (n, w)
                         }
                         None => (spec.as_str(), 0),
@@ -390,6 +396,16 @@ mod tests {
         assert_eq!(e("${ip;x}"), "--format: bad width in ${ip;x}");
         assert_eq!(e("${ip"), "--format: missing } after ${ip");
         assert_eq!(Template::parse("").unwrap(), Template(vec![]));
+        // Regression: widths past u16::MAX parsed, then panicked in format!
+        // on the first reply.
+        for spec in ["${ip;65536}", "${ip;-65536}", "${ip;-2147483648}"] {
+            if let Ok(t) = Template::parse(spec) {
+                t.render(&Row::default());
+            }
+            assert_eq!(e(spec), format!("--format: bad width in {spec}"));
+        }
+        assert!(Template::parse("${ip;65535}").is_ok());
+        assert!(Template::parse("${ip;-65535}").is_ok());
     }
 
     #[test]
