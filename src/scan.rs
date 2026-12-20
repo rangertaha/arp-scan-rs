@@ -69,7 +69,10 @@ struct Host {
 /// The wait after the `n`th request (1 based): timeout * backoff^(n-1).
 pub fn host_timeout(cfg: &Config, n: u32) -> Duration {
     let exp = n.saturating_sub(1).min(64) as i32;
-    cfg.timeout.mul_f64(cfg.backoff.powi(exp).min(1e6))
+    let factor = cfg.backoff.powi(exp).min(1e6);
+    // Duration::mul_f64 panics past Duration::MAX, which a huge --timeout
+    // reaches; wait as long as a Duration can instead.
+    Duration::try_from_secs_f64(cfg.timeout.as_secs_f64() * factor).unwrap_or(Duration::MAX)
 }
 
 /// Runs the scan. `request` builds the frame for a host. `on_reply` gets each
@@ -439,6 +442,13 @@ mod tests {
         assert_eq!(host_timeout(&c, 2), Duration::from_millis(150));
         assert_eq!(host_timeout(&c, 3), Duration::from_millis(225));
         assert_eq!(host_timeout(&c, 0), Duration::from_millis(100));
+        // Regression: a huge --timeout times the backoff overflowed Duration
+        // and panicked instead of waiting as long as a Duration can.
+        let c = Config {
+            backoff: 1000.0,
+            ..cfg(3, u64::MAX)
+        };
+        assert_eq!(host_timeout(&c, 2), Duration::MAX);
     }
 
     #[test]
