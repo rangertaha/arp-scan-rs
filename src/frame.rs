@@ -36,7 +36,7 @@ impl Mac {
         }
         let mut mac = [0u8; 6];
         for (b, p) in mac.iter_mut().zip(&parts) {
-            if p.is_empty() || p.len() > 2 {
+            if p.is_empty() || p.len() > 2 || !p.bytes().all(|c| c.is_ascii_hexdigit()) {
                 return None;
             }
             *b = u8::from_str_radix(p, 16).ok()?;
@@ -380,6 +380,8 @@ mod tests {
             "00:00:5e:00:53:xx",
             "000:0:5e:0:53:a",
             "00::5e:00:53:0a",
+            "+0:00:5e:00:53:0a",
+            "00:00:5e:00:53:+a",
         ] {
             assert_eq!(Mac::parse(bad), None, "{bad}");
         }
