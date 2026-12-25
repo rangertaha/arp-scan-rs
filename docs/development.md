@@ -41,6 +41,6 @@ unshare -rnm sh tests/fakelan.sh target/release/arp-scan-rs -I scan0 192.0.2.0/2
 
 ## Releases
 
-Releases are built by GitHub Actions when a `vX.Y.Z` tag is pushed. The tag has to match the version in Cargo.toml, and the release notes come from that version's section in CHANGELOG.md. The same run measures line coverage and publishes `coverage.json` with this site for the coverage badge.
+Releases are built by GitHub Actions, started by hand on a `vX.Y.Z` tag with `gh workflow run release.yml --ref vX.Y.Z`. The tag has to match the version in Cargo.toml, and the release notes come from that version's section in CHANGELOG.md. The same run measures line coverage and publishes `coverage.json` with this site for the coverage badge.
 
 See [CONTRIBUTING.md](https://github.com/rangertaha/arp-scan-rs/blob/main/CONTRIBUTING.md) for the rest.
