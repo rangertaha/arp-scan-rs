@@ -41,5 +41,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests that scan a fake LAN of network namespaces (`unshare -rnm`), and a
   script that compares the output with arp-scan on the same fake LAN
 
-[Unreleased]: https://github.com/rangertaha/arp-scan-rs/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/rangertaha/arp-scan-rs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rangertaha/arp-scan-rs/commits/main
+[0.1.0]: https://crates.io/crates/arp-scan-rs/0.1.0

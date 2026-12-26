@@ -1,6 +1,6 @@
 # arp-scan-rs
 
-[![Build](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml) [![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/arp-scan-rs/coverage.json)](https://rangertaha.github.io/arp-scan-rs/) [![Release](https://img.shields.io/github/v/release/rangertaha/arp-scan-rs)](https://github.com/rangertaha/arp-scan-rs/releases/latest) [![crates.io](https://img.shields.io/crates/v/arp-scan-rs.svg)](https://crates.io/crates/arp-scan-rs) [![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/arp-scan-rs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/arp-scan-rs/status.svg)](https://deps.rs/repo/github/rangertaha/arp-scan-rs) [![Downloads](https://img.shields.io/github/downloads/rangertaha/arp-scan-rs/total)](https://github.com/rangertaha/arp-scan-rs/releases) [![Stars](https://img.shields.io/github/stars/rangertaha/arp-scan-rs)](https://github.com/rangertaha/arp-scan-rs/stargazers)
+[![Build](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml) [![crates.io](https://img.shields.io/crates/v/arp-scan-rs.svg)](https://crates.io/crates/arp-scan-rs) [![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/arp-scan-rs/status.svg)](https://deps.rs/repo/github/rangertaha/arp-scan-rs) [![Downloads](https://img.shields.io/crates/d/arp-scan-rs.svg)](https://crates.io/crates/arp-scan-rs) [![Stars](https://img.shields.io/github/stars/rangertaha/arp-scan-rs)](https://github.com/rangertaha/arp-scan-rs/stargazers)
 
 A Rust rewrite of arp-scan for Linux. Finds hosts on the local network with ARP requests and shows their MAC address and vendor.
 
@@ -30,6 +30,15 @@ It drops every capability as soon as the socket is open.
 
 ## Installation
 
+With cargo:
+
+```bash
+cargo install arp-scan-rs --locked
+sudo setcap cap_net_raw+ep ~/.cargo/bin/arp-scan-rs
+```
+
+There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
+
 From the [Releases](https://github.com/rangertaha/arp-scan-rs/releases) page, install the .deb or .rpm for x86_64 or aarch64. Both hold a static binary, so they install on any distribution release, and both run `setcap cap_net_raw+ep /usr/bin/arp-scan-rs` after install if `setcap` is available.
 
 ```bash
@@ -38,13 +47,6 @@ sudo dnf install ./arp-scan-rs-0.1.0-1.x86_64.rpm     # or .aarch64.rpm
 ```
 
 The packages install the man page, bash, zsh and fish completions, the IEEE registry in `/usr/share/arp-scan-rs/ieee-oui.txt` and a file for your own vendor names in `/etc/arp-scan-rs/mac-vendor.txt`. There's also a static musl tarball for each architecture with the same files.
-
-With cargo:
-
-```bash
-cargo install arp-scan-rs --locked
-sudo setcap cap_net_raw+ep ~/.cargo/bin/arp-scan-rs
-```
 
 From source:
 
@@ -198,7 +200,7 @@ sudo /usr/share/arp-scan-rs/update-oui.sh /usr/share/arp-scan-rs/ieee-oui.txt
 
 arp-scan-rs takes arp-scan 1.10's options with the same letters and meaning (`-s` is `--arpspa` and `-S` is `--srcaddr`, as in arp-scan) and prints the same lines, so scripts that read arp-scan's output work with it.
 
-`scripts/compare.sh` (or `make compare`) runs arp-scan 1.10.0 and arp-scan-rs with the same arguments on the fake LAN, inside a throwaway network namespace, and compares stdout, stderr and exit codes. Timings, the packet count, the program name and version, and the order of replies are masked, since which of two replies comes first is a race. Message prefixes (`WARNING:`, `ERROR:`, `arp-scan-rs:`) are dropped so the text itself is compared. Last run: 36 cases the same and 6 known differences, listed below. The full list of cases is in the [docs](https://rangertaha.github.io/arp-scan-rs/comparison.html).
+`scripts/compare.sh` (or `make compare`) runs arp-scan 1.10.0 and arp-scan-rs with the same arguments on the fake LAN, inside a throwaway network namespace, and compares stdout, stderr and exit codes. Timings, the packet count, the program name and version, and the order of replies are masked, since which of two replies comes first is a race. Message prefixes (`WARNING:`, `ERROR:`, `arp-scan-rs:`) are dropped so the text itself is compared. Last run: 36 cases the same and 6 known differences, listed below. The full list of cases is in the [docs](docs/comparison.md).
 
 The same scan with each tool:
 
@@ -222,7 +224,7 @@ Differences:
 ## Documentation
 
 * `arp-scan-rs --help` and `man arp-scan-rs` list every option.
-* The [docs site](https://rangertaha.github.io/arp-scan-rs/) has the install notes, usage, vendor files, the comparison with arp-scan and how the tests work.
+* The [docs](docs/) have the install notes, usage, vendor files, the comparison with arp-scan and how the tests work.
 
 ## Contributing
 
