@@ -49,6 +49,7 @@ fn sh(script: &str) -> Option<Run> {
     let o = Command::new("unshare")
         .args(["-rnm", "sh", FAKELAN, "sh", "-c", script])
         .env("BIN", BIN)
+        .env("TMPDIR", std::env::temp_dir())
         .stdin(Stdio::null())
         .output()
         .expect("run unshare");
