@@ -1,6 +1,6 @@
 # arp-scan-rs
 
-[![Build](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml) [![Release](https://img.shields.io/github/v/release/rangertaha/arp-scan-rs)](https://github.com/rangertaha/arp-scan-rs/releases/latest) [![crates.io](https://img.shields.io/crates/v/arp-scan-rs.svg)](https://crates.io/crates/arp-scan-rs) [![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/arp-scan-rs/status.svg)](https://deps.rs/repo/github/rangertaha/arp-scan-rs) [![Downloads](https://img.shields.io/crates/d/arp-scan-rs.svg)](https://crates.io/crates/arp-scan-rs) [![Stars](https://img.shields.io/github/stars/rangertaha/arp-scan-rs)](https://github.com/rangertaha/arp-scan-rs/stargazers)
+[![Build](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/arp-scan-rs/actions/workflows/release.yml) [![Release](https://img.shields.io/github/v/release/rangertaha/arp-scan-rs)](https://github.com/rangertaha/arp-scan-rs/releases/latest) [![crates.io](https://img.shields.io/crates/v/arp-scan-rs.svg)](https://crates.io/crates/arp-scan-rs) [![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](https://rangertaha.github.io/arp-scan-rs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/arp-scan-rs/status.svg)](https://deps.rs/repo/github/rangertaha/arp-scan-rs) [![Downloads](https://img.shields.io/crates/d/arp-scan-rs.svg)](https://crates.io/crates/arp-scan-rs) [![Stars](https://img.shields.io/github/stars/rangertaha/arp-scan-rs)](https://github.com/rangertaha/arp-scan-rs/stargazers)
 
 A Rust rewrite of arp-scan for Linux. Finds hosts on the local network with ARP requests and shows their MAC address and vendor.
 
@@ -222,7 +222,7 @@ Differences:
 ## Documentation
 
 * `arp-scan-rs --help` and `man arp-scan-rs` list every option.
-* The [docs](docs/) have the install notes, usage, vendor files, the comparison with arp-scan and how the tests work.
+* The [docs](https://rangertaha.github.io/arp-scan-rs/) have the install notes, usage, vendor files, the comparison with arp-scan and how the tests work.
 
 ## Contributing
 
